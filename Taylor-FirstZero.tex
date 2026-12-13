@@ -1,0 +1,556 @@
+% Typeset with XeLaTeX twice. All references are contained in this file.
+\documentclass[11pt,reqno,noamsfonts]{amsart}
+\usepackage[letterpaper,textwidth=6.06in,textheight=8.78in,centering,headheight=14pt,headsep=20pt]{geometry}
+\usepackage{fontspec,unicode-math,booktabs}
+\setmainfont[SmallCapsFont={Latin Modern Roman Caps}]{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={First-zero lattice paths in growing dimension},pdfauthor={Joshua Taylor},pdfsubject={Uniform asymptotic expansions and terminal distributions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\aslaw}{\xrightarrow{\,\mathrm d\,}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\one}{\mathbf{1}}
+\renewcommand{\qedsymbol}{\ensuremath{\mdlgwhtsquare}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.1em}
+\title[First-zero lattice paths in growing dimension]{First-zero lattice paths in growing dimension\\[4pt]
+\normalsize Asymptotic expansions and terminal distributions}
+\author{Joshua Taylor}
+\makeatletter
+\renewcommand{\@setauthors}{%
+  \par\vspace{9pt}
+  {\centering {\normalsize\scshape Joshua Taylor\par}
+  \vspace{2pt}{\small Atlanta, Georgia, USA\quad\textperiodcentered\quad
+  \href{mailto:joshua-r-taylor@outlook.com}{\texttt{joshua-r-taylor@outlook.com}}\par}}}
+\makeatother
+\subjclass[2020]{Primary 05A16, 05A15. Secondary 60F05, 60C05}
+\keywords{Lattice paths, Delannoy numbers, binomial moments, asymptotic enumeration, Poisson approximation}
+\date{13 December 2026}
+\begin{document}
+\begin{abstract}
+We count paths starting at height \(m+1\) in \(n\) labelled coordinates. Each step decreases a nonempty set of coordinates by one, and the path ends at its first zero. For \(m/n\) bounded away from zero and infinity, we obtain a uniform expansion through relative order \(n^{-2}\) for a generating function marking length and distance from the all-ones vector. On the diagonal \(m=n-1\) this yields two correction terms to the leading equivalent for OEIS A263160. Under the uniform law on completed paths, the penultimate excess converges to a Poisson variable of mean \(\log 2\). We determine its first correction in total variation and prove a joint limit with the path length and the number of simultaneous zeros. The proof combines a centered product expansion with summation of gamma densities over a translated lattice.
+\end{abstract}
+\maketitle
+\enlargethispage{18pt}
+\markboth{FIRST-ZERO LATTICE PATHS IN GROWING DIMENSION}{ASYMPTOTIC EXPANSIONS AND TERMINAL DISTRIBUTIONS}
+\section{Introduction}
+
+A path begins at \((m+1)\one\) in \(\Z^n\), where \(\one=(1,\ldots,1)\). At each step it subtracts a vector in \(\{0,1\}^n\setminus\{0\}\). It stops as soon as one or more coordinates reach zero. We count ordered paths with labelled coordinates, so a simultaneous first zero in several coordinates counts as a single termination. Write \(a_{n,m}\) for this count and \(a_n=a_{n,n-1}\). The latter sequence begins
+\[
+ 1,\quad 13,\quad 5419,\quad 328504401,\quad 7622403922836151
+ \qquad(n=1,\ldots,5).
+\]
+How close is a typical path to the corner \(\one\) just before its last step? How many coordinate hyperplanes does it meet at that step? The penultimate state has bounded excess above \(\one\) in probability, while the terminal state has about \(n/2\) zero coordinates. A single enumeration with two auxiliary variables describes both phenomena and the fluctuations in the path length.
+
+\subsection{Diagonal enumeration}
+Throughout the paper \(L=\log 2\), with natural logarithms. Define
+\begin{equation}\label{eq:scale}
+ B_n=\frac{n^{\,n^2-3n/2+1}}{\pi^{n/2}L^{n(n-1)}},
+ \qquad C=\frac{2\sqrt{2\pi}}{L}\exp\left(\frac5{12}-\frac{L^2}{24}\right).
+\end{equation}
+The leading equivalent \(a_n\sim C B_n\) was obtained by Le~\cite{Le}. Our first result gives the next two terms.
+
+\begin{theorem}\label{thm:diagonal}
+As \(n\to\infty\),
+\begin{equation}\label{eq:diagonal}
+ \frac{a_n}{CB_n}=1+\frac{\beta}{n}+\frac{\gamma}{n^2}+O(n^{-3}),
+\end{equation}
+where
+\[
+ \beta=\frac{25L^2}{24}-\frac13,\qquad
+ \gamma=\frac{\beta^2}{2}-\frac{29}{360}-L^2+L^3+\frac{L^4}{2880}.
+\]
+\end{theorem}
+
+The constants are \(C=10.7536628356\ldots\), \(\beta=0.1671385561\ldots\), and \(\gamma=-0.2139361179\ldots\). At second order the width of the region contributing to the count matters. Evaluating the slowly varying factor only at the maximum of the summand gives a different coefficient.
+
+\subsection{A uniformly chosen path}
+In the two-parameter results, \(m,n\) are positive integers and
+\begin{equation}\label{eq:regime}
+ N=nm,\qquad \rho=m/n,\qquad h=(m-1)/2,\qquad
+ 0<\rho_-\le \rho\le\rho_+<\infty .
+\end{equation}
+Constants in error estimates can depend on the two fixed bounds. All limits are taken as \(n\to\infty\). Choose each of the \(a_{n,m}\) completed paths with equal probability. In particular, the probability of a given first move is proportional to its number of completions.
+
+Let \(T\) be the number of steps, let \(Y\) be the vector immediately before termination, and let \(K\) be the number of coordinates that vanish in the last step. Put
+\[
+ D_*=\sum_{i=1}^n(Y_i-1),\qquad
+ \mu=\frac1{2L},\qquad v=\frac{1-L}{4L^2}.
+\]
+For laws on the nonnegative integers, write
+\(\TV(P,Q)=\frac12\sum_{j\ge0}|P(j)-Q(j)|\).
+
+\begin{theorem}\label{thm:joint}
+Under \eqref{eq:regime},
+\begin{equation}\label{eq:joint}
+ \left(D_*,\frac{T-1-\mu N-h/2}{\sqrt{vN}},
+               \frac{2K-n}{\sqrt n}\right)\aslaw(P,Z_1,Z_2),
+\end{equation}
+where \(P\) has law \(\Pois(L)\), the \(Z_i\) are standard normal, and all three variables are independent. Moreover,
+\begin{align}
+ \Prob(Y=\one)&=\frac12\left(1-\frac{L^2}{n}\right)+O(n^{-2}),\label{eq:corner}\\
+ \TV\big(\Law(D_*),\Pois(L)\big)
+   &=\frac{L^2(1+2L)}{4n}+O(n^{-2}).\label{eq:tv}
+\end{align}
+\end{theorem}
+
+The term \(h/2\) in the centering of \(T\) has the same order as the standard deviation scale \(\sqrt{vN}\). Dropping it would shift the limiting normal law when \(\rho\) has a positive limit.
+
+\subsection{Relation to earlier work}
+Paths with this step set and a prescribed endpoint are multidimensional Delannoy paths. Duchi and Sulanke~\cite{DS} relate them to unrestricted nonnegative vector steps. Eger~\cite[Example 6.2]{Eger} treats the corresponding vector compositions and their inclusion--exclusion formula. A path to a prescribed endpoint can be encoded as a zero-one matrix with prescribed column sums and no empty rows. The first-zero rule replaces the prescribed sums by upper bounds on the history preceding the final step.
+
+Heinz recorded the two-parameter array and its diagonal in the OEIS~\cite{Heinz}. Jovović supplied a finite-difference formula for the diagonal, and Kotešovec proposed the leading asymptotic with a numerical constant in November 2026. The earlier root limit and the history of the two statements are documented in~\cite{TT}. Le~\cite{Le} gave the exact value of \(C\) in \eqref{eq:scale} and treated the related origin-reaching sequence A262810 by binomial moments and gamma integrals. We retain the binomial-moment representation, center the falling factorial at its midpoint, and keep a complex variable marking the distance from the corner. The resulting estimate is uniform in the aspect ratio and admits coefficient extraction with a summable error.
+
+Section~\ref{sec:exact} gives the exact representation. Sections~\ref{sec:local} and~\ref{sec:sum} establish the expansion. We specialize it to the diagonal in Section~\ref{sec:diag}, prove the limit laws in Section~\ref{sec:law}, and describe integer computations in Section~\ref{sec:check}.
+
+\section{Histories and binomial moments}\label{sec:exact}
+
+Call a finite history \emph{safe} if it leaves all coordinates strictly positive. This includes the empty history. Since each coordinate decreases monotonically, safety is equivalent to using each coordinate at most \(m\) times. Each step uses at least one coordinate, so every safe history has length at most \(N\).
+
+For a safe history \(w\), let \(J(w)\) be its length, \(r_i(w)\) its number of uses of coordinate \(i\), and \(D(w)=N-\sum_i r_i(w)\). The polynomial
+\[
+ H(u,t)=H_{n,m}(u,t)=\sum_{w\ \mathrm{safe}}u^{J(w)}t^{D(w)}
+\]
+records the length and the excess of the final state. Write \(I=H(1,1)\). We use the convention \(0^0=1\) when evaluating polynomials at zero.
+
+\begin{proposition}\label{prop:exact}
+For \(n\ge1\) and \(m\ge0\),
+\begin{equation}\label{eq:tree}
+ a_{n,m}=1+(2^n-2)I,\qquad
+ \Prob(Y=\one)=\frac{(2^n-1)H(1,0)}{a_{n,m}}.
+\end{equation}
+For real \(u>0\) and complex \(t\), define
+\[
+ \lambda=\log(1+u^{-1}),\qquad
+ S_k(t)=\sum_{i=0}^{m}\binom{k}{m-i}t^i ,
+\]
+where a binomial coefficient is zero if its lower index exceeds its upper index. Then
+\begin{equation}\label{eq:series}
+ H(u,t)=\frac1{1+u}\sum_{k\ge0}e^{-\lambda k}S_k(t)^n .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Form the rooted tree of all histories, with a child for each choice of the next step from a safe node. Every internal node has \(2^n-1\) children. The edge count is both \((2^n-1)I\) and \(I+a_{n,m}-1\). Exactly \(H(1,0)\) internal nodes are at \(\one\), and every edge from these nodes is terminal. This proves \eqref{eq:tree}.
+
+Place the steps of a safe history in the rows of a binary matrix. If \(k\) rows are available and zero rows are allowed, the columns can be chosen independently. A column missing \(i\) of its \(m\) permitted uses contributes \(\binom{k}{m-i}t^i\), so the total weight is \(S_k(t)^n\). Deleting the empty rows of such a matrix gives a unique safe history. A history of length \(j\) occurs in \(\binom{k}{j}\) matrices. Hence
+\begin{equation}\label{eq:transform}
+ S_k(t)^n=\sum_{j=0}^N\binom{k}{j}[u^j]H(u,t).
+\end{equation}
+Multiplication by \(e^{-\lambda k}\) and summation over \(k\) give the assertion since
+\[
+ \sum_{k\ge j}\binom{k}{j}e^{-\lambda k}
+ =\frac{e^{-j\lambda}}{(1-e^{-\lambda})^{j+1}}=(1+u)u^j .
+\]
+The series converges absolutely, as \(S_k(t)^n\) is a polynomial in \(k\) of degree at most \(N\).
+\end{proof}
+
+For instance, \(n=2\) and \(m=1\) give
+\(H(u,t)=t^2+u(2t+1)+2u^2\).
+Thus \(I=6\) and \(a_{2,1}=13\). Three safe histories end at \(\one\), producing nine of the thirteen leaves. This small case distinguishes the uniform distribution on safe histories from the distribution of the history immediately preceding a uniform leaf.
+
+\section{Expansion near the maximum}\label{sec:local}
+
+We state the estimate used in both main theorems. For \(z>0\) and complex \(t\), put
+\begin{align}
+ g(z)&=\exp(tz-\rho z^2/24),&
+ P_1(z)&=\frac{t+t^2}{2}z^2,\label{eq:g}\\
+ P_2(z)&=\left(\frac{\rho^{-1}-1}{24}-\frac{t+t^2}{2\rho}\right)z^2
+ +\frac{t(1+t)(1+2t)}6z^3+\frac{\rho z^4}{2880}.\label{eq:p2}
+\end{align}
+The dependence on \(t,\rho\) is suppressed. Let
+\[
+ F(u)=\frac{e^{-\lambda h}N!}{(1+u)(m!)^n\lambda^{N+1}}.
+\]
+
+\begin{theorem}\label{thm:uniform}
+Suppose \eqref{eq:regime} holds. Uniformly for \(u\) in a fixed compact subinterval of \((0,\infty)\) and \(|t|\le R\) for any fixed \(R<\infty\),
+\begin{equation}\label{eq:uniform}
+ H(u,t)=F(u)g(\lambda)
+ \exp\left(\frac{P_1(\lambda)}n+\frac{P_2(\lambda)}{n^2}\right)
+ \bigl(1+O(n^{-3})\bigr).
+\end{equation}
+\end{theorem}
+
+Here \(\lambda\) ranges in a compact subinterval of \((0,\infty)\). We center the \(m\) factors of the largest-index binomial coefficient by writing
+\[
+ x=k-h,\qquad M=N/\lambda,\qquad
+ \mathcal I=[M/2,2M],\qquad z=N/x\quad(x\in\mathcal I).
+\]
+On this interval \(x\asymp n^2\), \(k\ge m\) for all sufficiently large \(n\), and \(z\) stays in a fixed compact positive interval.
+
+\begin{lemma}\label{lem:local}
+For \(x\in\mathcal I\), uniformly under the hypotheses of Theorem~\ref{thm:uniform},
+\begin{equation}\label{eq:local}
+ \frac{(m!)^n S_k(t)^n}{x^N}
+ =g(z)\exp\left(\frac{P_1(z)}n+\frac{Q(z)}{n^2}\right)
+ \bigl(1+O(n^{-3})\bigr),
+\end{equation}
+where
+\begin{equation}\label{eq:Q}
+ Q(z)=\left(\frac1{24}-\frac t2-t^2\right)\frac{z^2}{\rho}
+ +\left(\frac t4+\frac{t^2}2+\frac{t^3}3\right)z^3
+ -\frac{\rho z^4}{320}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(d_j=h-j\) for \(0\le j<m\). These offsets occur in opposite pairs and satisfy
+\[
+ \sum_j d_j^2=\frac{m(m^2-1)}{12},\qquad
+ \sum_j d_j^4=\frac{m(m^2-1)(3m^2-7)}{240}.
+\]
+Both identities follow by expanding the powers and summing consecutive integer powers. Since \(\max_j|d_j|/x=O(n^{-1})\), pairing the terms of the logarithm gives
+\begin{align}
+ n\log\frac{m!\binom{k}{m}}{x^m}
+ &=-\frac{n}{2x^2}\sum_jd_j^2-\frac{n}{4x^4}\sum_jd_j^4
+       +O(nm^7/x^6)\notag\\
+ &=-\frac{\rho z^2}{24}
+   +\frac{1}{n^2}\left(\frac{z^2}{24\rho}-\frac{\rho z^4}{320}\right)
+   +O(n^{-4}).\label{eq:center}
+\end{align}
+The last line uses \(x=nm/z\) and \(m=\rho n\). In particular the centering eliminates odd powers of the offsets before the product is raised to the \(n\)th power.
+
+For the remaining binomial coefficients put \(R_i=\binom{k}{m-i}/\binom{k}{m}\). The successive ratios are
+\begin{equation}\label{eq:ratio}
+ \frac{R_{i+1}}{R_i}=\frac{m-i}{k-m+1+i}
+ =\frac{m-i}{x-h+i}\qquad(0\le i<m).
+\end{equation}
+They decrease with \(i\) and are at most \(m/(x-h)=O(n^{-1})\). In particular \(\sum_{i\ge4}t^iR_i=O(n^{-4})\), with \(R_i=0\) for \(i>m\). Writing \(\eps=1/n\) and expanding \eqref{eq:ratio} gives
+\begin{align*}
+ R_1&=z\eps+\frac{z^2}2 \eps^2+
+       \left(\frac{z^3}4-\frac{z^2}{2\rho}\right)\eps^3+O(\eps^4),\\
+ R_2&=z^2\eps^2+\left(z^3-\frac{z^2}{\rho}\right)\eps^3+O(\eps^4),\\
+ R_3&=z^3\eps^3+O(\eps^4).
+\end{align*}
+For example \(R_1=z\eps/(1-h/x)\) and \(h/x=z\eps/2-z\eps^2/(2\rho)\). The sum \(1+\sum_{i\ge1}t^iR_i\) lies within \(O(\eps)\) of one. We may use the convergent logarithmic series there, uniformly even for complex \(t\). Its first three terms yield
+\begin{align*}
+ n\log\frac{S_k(t)}{\binom{k}{m}}
+ &=tz+\eps P_1(z)\\
+ &\quad+\eps^2\left[
+ \left(\frac t4+\frac{t^2}2+\frac{t^3}3\right)z^3
+ -\left(\frac t2+t^2\right)\frac{z^2}{\rho}\right]+O(\eps^3).
+\end{align*}
+Adding \eqref{eq:center} and exponentiating proves the lemma.
+\end{proof}
+
+\section{Summation on the translated lattice}\label{sec:sum}
+
+For positive integers \(p\), define \(f_p(y)=y^pe^{-\lambda y}\) on \(y>0\) and set \(f_p(y)=0\) otherwise. Its integral is \(G_p=p!/\lambda^{p+1}\). The shift \(h\) is integral or half-integral. The estimates below hold for either parity without changing the coefficients.
+
+\begin{lemma}[Tail estimates]\label{lem:tail}
+There is a constant \(c>0\) such that
+\begin{equation}\label{eq:tail}
+ \frac{e^{\lambda h}(m!)^n}{G_N}
+ \sum_{\substack{k\ge0\\k-h\notin\mathcal I}}
+ e^{-\lambda k}|S_k(t)|^n=O(e^{-cN}).
+\end{equation}
+For \(0\le j\le4\), the sum of \(f_{N-j}(x)\) over \(x\in\Z-h\) outside \(\mathcal I\) is \(O(G_{N-j}e^{-cN})\).
+\end{lemma}
+
+\begin{proof}
+Choose a fixed integer \(b\ge\max(1,R)\). For \(0\le i\le m\), choosing one item from each of \(i\) fixed disjoint blocks of size \(b\) gives \(\binom{bm}{i}\ge b^i\). Vandermonde's identity implies
+\[
+ |S_k(t)|\le\sum_{i=0}^m\binom{k}{m-i}\binom{bm}{i}
+ =\binom{k+bm}{m}\le\frac{(k+bm)^m}{m!}.
+\]
+After multiplication by the prefactors of \eqref{eq:tail}, each term is at most \(e^{\lambda(h+bm)} f_N(k+bm)/G_N\).
+
+For \(p=N-j\), the maximum occurs at \(M_p=p/\lambda\). For \(y>0\),
+\[
+ \frac{f_p(y)}{f_p(M_p)}
+ =\exp\{p(\log w-w+1)\},\qquad w=y/M_p .
+\]
+If \(x=k-h\notin\mathcal I\), then \(y=k+bm=x+O(n)\) lies outside \([0.6M_N,1.9M_N]\) for large \(n\). The analogous assertion holds for \(y=x>0\) and each \(M_p\). The exponent is bounded above by \(-c_0p\) on both tails. There are \(O(N)\) positive grid points on the left. On the right, \((\log f_p)'(y)\le-\lambda(1-1/1.9)\), so a geometric series bounds the sum. Finally, \(G_p/f_p(M_p)\sim\sqrt{2\pi p}/\lambda\) by Stirling's formula. The extra factor \(\exp(O(n))\) in the first estimate is absorbed by decreasing \(c_0\).
+\end{proof}
+
+\begin{lemma}[Grid average]\label{lem:average}
+For a function \(w\) define
+\[
+ \br{w}=\frac1{G_N}\sum_{x\in(\Z-h)\cap\mathcal I} f_N(x)w(N/x).
+\]
+If \(w\) and its first three derivatives are uniformly bounded on \([\lambda/2,2\lambda]\), then
+\begin{equation}\label{eq:average}
+ \br{w}=w(\lambda)+\frac{\lambda^2}{2N}w''(\lambda)+O(N^{-3/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first evaluate the grid sum for monomials with exponentially small relative error. The periodization \(\sum_{\ell\in\Z} f_p(\ell+y)\) converges uniformly for \(0\le y\le1\). Its Fourier coefficient at frequency \(r\in\Z\) is
+\[
+ \int_0^\infty x^pe^{-(\lambda+2\pi\mathrm{i}r)x}\dd x
+ =\frac{p!}{(\lambda+2\pi\mathrm{i}r)^{p+1}}.
+\]
+The coefficients are absolutely summable and the periodization is continuous, so its Fourier series represents it everywhere. After division by \(G_p\), the sum of the absolute values of the nonconstant terms is bounded by
+\[
+ 2\sum_{r\ge1}\left(1+\frac{4\pi^2r^2}{\lambda^2}\right)^{-(p+1)/2}
+ =O(e^{-cp}).
+\]
+Indeed, reserve one inverse power of the parenthesis for summability and bound the remaining factors by their value at \(r=1\). This bound is uniform in the shift and in \(\lambda\).
+
+Use the series at \(y=-h\), the second estimate in Lemma~\ref{lem:tail}, and \(p=N-j\). For \(0\le j\le4\) this gives
+\begin{equation}\label{eq:moments}
+ \br{z^j}=\frac{N^jG_{N-j}}{G_N}\bigl(1+O(e^{-cN})\bigr)
+ =\lambda^j\prod_{\ell=0}^{j-1}(1-\ell/N)^{-1}+O(e^{-cN}).
+\end{equation}
+Here \(z\) denotes the argument of the averaged function. In particular, the mass is \(1+O(e^{-cN})\), the first centered moment is exponentially small, and
+\[
+ \br{(z-\lambda)^2}=\frac{\lambda^2}{N-1}+O(e^{-cN}),
+ \qquad \br{(z-\lambda)^4}=O(N^{-2}).
+\]
+For the fourth moment the constant and \(1/N\) terms cancel, since the product in \eqref{eq:moments} is \(1+j(j-1)/(2N)+O(N^{-2})\) and the fourth difference annihilates both polynomials in \(j\). Cauchy--Schwarz now gives \(\br{|z-\lambda|^3}=O(N^{-3/2})\). Taylor expansion to degree two proves \eqref{eq:average}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+By \eqref{eq:series}, Lemma~\ref{lem:local} and Lemma~\ref{lem:tail},
+\[
+ \frac{H(u,t)}{F(u)}
+ =\br{g}+\frac{\br{gP_1}}n
+  +\frac{\br{g(Q+P_1^2/2)}}{n^2}+O(n^{-3}).
+\]
+All functions being averaged have uniformly bounded derivatives through order three on the central interval. Since \(N=\rho n^2\), only the first average requires the derivative term in \eqref{eq:average}. After division by \(g(\lambda)\), which is bounded away from zero, we obtain
+\begin{align*}
+ \frac{H(u,t)}{F(u)g(\lambda)}
+ &=1+\frac{P_1(\lambda)}n\\
+ &\quad+\frac1{n^2}
+ \left(Q(\lambda)+\frac{P_1(\lambda)^2}{2}
+       +\frac{\lambda^2}{2\rho}\frac{g''(\lambda)}{g(\lambda)}\right)+O(n^{-3}).
+\end{align*}
+The last contribution is the effect of averaging over the peak. In detail,
+\[
+ Q(z)+\frac{z^2}{2\rho}\left[\left(t-\frac{\rho z}{12}\right)^2
+                 -\frac{\rho}{12}\right]=P_2(z).
+\]
+Since the expression in brackets is \(g''(z)/g(z)\), the last display identifies the coefficient in the exponent of \eqref{eq:uniform}. Expanding the exponential to second order completes the proof.
+\end{proof}
+
+\section{Specialization to the diagonal}\label{sec:diag}
+
+Set \(u=t=1\), so that \(\lambda=L\). The factor \(e^{t\lambda}=e^L=2\) in \(g(L)\) cancels the denominator \(1+u=2\) in \(F(u)\). Also, \eqref{eq:tree} implies \(a_{n,m}=2^nI(1+O(2^{-n}))\), since \(I\ge1\). It follows that
+\begin{equation}\label{eq:rect}
+ a_{n,m}=
+ \frac{2^{n-h}N!}{(m!)^n L^{N+1}}
+ \exp\left(-\frac{\rho L^2}{24}+\frac{L^2}n+\frac{q(\rho)}{n^2}\right)
+ \bigl(1+O(n^{-3})\bigr),
+\end{equation}
+where
+\[
+ q(\rho)=\left(\frac{\rho^{-1}-1}{24}-\frac1\rho\right)L^2
+            +L^3+\frac{\rho L^4}{2880}.
+\]
+For comparison, setting \(t=0\) counts safe histories ending exactly at \(\one\). In this specialization the entire \(1/n\) term in the exponent of \eqref{eq:uniform} vanishes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:diagonal}]
+Take \(m=n-1\). Then \(n-h=n/2+1\), \(\rho=1-1/n\), and \(q(\rho)=q(1)+O(n^{-1})\). The exponential in \eqref{eq:rect} becomes
+\begin{equation}\label{eq:diagpart}
+ \exp\left(-\frac{L^2}{24}+\frac{25L^2}{24n}
+             +\frac{-L^2+L^3+L^4/2880}{n^2}+O(n^{-3})\right).
+\end{equation}
+Stirling's expansion of \(\log(k!)\) through \(-1/(360k^3)\), with remainder \(O(k^{-5})\), gives
+\[
+ \frac{N!}{(m!)^n}
+ =\frac{\sqrt{2\pi N}\,n^N}{(2\pi m)^{n/2}}
+ \exp\left(\frac1{12N}-\frac n{12m}+\frac n{360m^3}
+                  +O(n^{-4})\right).
+\]
+The cubic Stirling term for \(m!\) must be retained because it is multiplied by \(n\). Extracting the powers of \(n\) and \(\pi\) in \eqref{eq:scale} leaves
+\begin{align*}
+ \frac{1-n}{2}\log(1-1/n)+\frac1{12N}-\frac n{12m}+\frac n{360m^3}
+ &=\frac5{12}-\frac1{3n}-\frac{29}{360n^2}+O(n^{-3}).
+\end{align*}
+In particular, the terms \(1/(12N)-n/(12m)\) equal \(-(1+1/n)/12\) exactly. Combining this expansion with \eqref{eq:diagpart} yields
+\[
+ \log\frac{a_n}{CB_n}
+ =\frac{\beta}{n}+\frac{-29/360-L^2+L^3+L^4/2880}{n^2}+O(n^{-3}).
+\]
+Exponentiation adds \(\beta^2/2\) to the coefficient of \(n^{-2}\), as claimed.
+\end{proof}
+
+\section{The last two states of a uniform path}\label{sec:law}
+
+\subsection{From internal nodes to leaves}
+Sample a uniform safe history and, independently, a uniform subset of the \(n\) coordinates, allowing the empty subset. Call this experiment successful if the proposed move reaches zero. Every pair consisting of a safe history and a subset has probability \(1/(2^n I)\). Exactly one pair gives each completed path, so conditioning on success produces the desired uniform law. By \eqref{eq:tree} the failure probability is
+\begin{equation}\label{eq:couple}
+ 1-\frac{a_{n,m}}{2^n I}
+ =\frac{2I-1}{2^n I}<2^{1-n}.
+\end{equation}
+For any statistic of the pair, conditioning changes its law by at most this quantity in total variation. In particular, the joint law of \((D,J)\) for a uniform safe history approximates that of \((D_*,T-1)\) to this accuracy. Allowing the empty subset makes the coordinate selections independent fair bits before conditioning.
+
+\subsection{A summable Poisson correction}
+Write \(p_j=e^{-L}L^j/j!\) for \(j\ge0\) and \(p_j=0\) for \(j<0\).
+
+\begin{proposition}\label{prop:poisson}
+Uniformly under \eqref{eq:regime},
+\begin{equation}\label{eq:mass}
+ \sum_{j\ge0}\left|
+ \Prob(D_*=j)-p_j-\frac{L^2}{2n}
+       (p_{j-1}+p_{j-2}-2p_j)\right|=O(n^{-2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Divide \eqref{eq:uniform} at \(u=1\) by its value at \(u=t=1\). Uniformly for \(|t|\le2\), the probability generating function for a uniform safe history satisfies
+\begin{equation}\label{eq:pgf}
+ \E t^D=\frac{H(1,t)}{H(1,1)}
+ =e^{L(t-1)}\left(1+\frac{L^2}{2n}(t+t^2-2)\right)+O(n^{-2}).
+\end{equation}
+The difference between the left side and the explicit term is entire. Cauchy's coefficient estimate on \(|t|=2\) bounds its \(j\)th coefficient by \(O(n^{-2}2^{-j})\). Summing over \(j\) and applying \eqref{eq:couple} proves \eqref{eq:mass}.
+\end{proof}
+
+Since \(p_0=1/2\), taking \(j=0\) gives \eqref{eq:corner}. To compute the total variation constant, divide the signed term in parentheses in \eqref{eq:mass} by \(p_j\). The result is
+\[
+ j/L+j(j-1)/L^2-2.
+\]
+This is negative exactly at \(j=0,1\), because \(1/2<L<1\). The signed correction sums to zero, so half its absolute mass is the magnitude of its negative mass. That magnitude, including the prefactor, is
+\[
+ \frac{L^2}{2n}(2p_0+2p_1-p_0)=\frac{L^2(1+2L)}{4n}.
+\]
+The triangle inequality gives \eqref{eq:tv}. This step uses the summable remainder in \eqref{eq:mass}, since pointwise convergence alone does not control the error in the full sum.
+
+\subsection{Fluctuations of length and simultaneous zeros}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:joint}]
+For the uniform safe history, let \(s,r\) be fixed real numbers near zero and put \(q=s/\sqrt{vN}\), \(u=e^q\), \(t=e^r\). Two Taylor expansions give
+\begin{align*}
+ \lambda&=\log(1+e^{-q})=L-q/2+q^2/8+O(q^3),\\
+ \log(L/\lambda)&=\mu q+vq^2/2+O(q^3).
+\end{align*}
+Theorem~\ref{thm:uniform} gives
+\begin{align*}
+ \log\E \exp(qJ+rD)
+ &=(N+1)\log(L/\lambda)-h(\lambda-L)+L(e^r-1)+o(1)\\
+ &=q(\mu N+h/2)+s^2/2+L(e^r-1)+o(1).
+\end{align*}
+Indeed, \(\log(2/(1+e^q))=O(q)\), the change in \(-\rho\lambda^2/24\) is \(O(q)\), and both \(N|q|^3\) and \(hq^2\) tend to zero. The centered moment generating function thus converges in a neighborhood of the origin to the product of the Poisson and standard normal moment generating functions. The continuity theorem for moment generating functions proves the first two components of the joint convergence for safe histories.
+
+Let \(U\) be the size of the independent subset from the experiment in \eqref{eq:couple}. Then \(U\sim\Bin(n,1/2)\), independently of \((D,J)\). Let \(K'\) count selected coordinates equal to one in the safe state. Coordinates greater than one each contribute at least one to the excess, so
+\[
+ 0\le U-K'\le D.
+\]
+Since \(D\) is tight, replacing \(U\) by \(K'\) after scaling by \(\sqrt n\) changes the third component by a quantity tending to zero in probability. The binomial central limit theorem and independence give the three independent limits. On success, \(K'=K\), and \eqref{eq:couple} transfers the joint convergence to completed paths. Together with Proposition~\ref{prop:poisson} this proves Theorem~\ref{thm:joint}.
+\end{proof}
+
+\begin{corollary}\label{cor:single}
+The probability that exactly one coordinate reaches zero at termination satisfies
+\[
+ \Prob(K=1)\sim 2n\,2^{-n}.
+\]
+\end{corollary}
+\begin{proof}
+Let \(B\) count the coordinates greater than one at the end of a uniform safe history. Conditional on this history, the probability of failure in the independent subset experiment is \(2^{B-n}\). By \eqref{eq:couple} we therefore have the exact identity \(\E 2^B=2-1/I\). Also \(\E[B2^B]=O(1)\), since \(B\le D\), \(j2^j=O(3^j)\), and Theorem~\ref{thm:uniform} at \(t=3\) gives \(\E 3^D=O(1)\). Exactly one coordinate reaches zero when the subset selects exactly one of the \(n-B\) coordinates equal to one. Consequently
+\[
+ \Prob(K=1)
+ =\frac{2^{-n}\E[(n-B)2^B]}{1-2^{-n}\E 2^B}.
+\]
+Now \(I\ge 1+N\) by the prefixes of any path of \(N\) singleton moves to \(\one\). Substitution proves the assertion.
+\end{proof}
+
+\section{Exact counts and numerical checks}\label{sec:check}
+
+For \(F_t(k)=S_k(t)^n\), let \(\Delta F_t(k)=F_t(k+1)-F_t(k)\). Binomial inversion of \eqref{eq:transform} gives
+\begin{equation}\label{eq:difference}
+ H(1,t)=\sum_{j=0}^N\Delta^j F_t(0)
+       =\sum_{k=0}^N c_k F_t(k),\qquad
+ c_k=[w^k]\sum_{j=0}^N(w-1)^j .
+\end{equation}
+At \(t=1\) this is the finite-difference enumeration recorded by Jovović in~\cite{Heinz}. At \(t=0\) it counts the histories ending at \(\one\). To evaluate the two sums simultaneously, multiply the polynomial in \eqref{eq:difference} by \(w-2\). The product is \((w-1)^{N+1}-1\), giving the downward recurrence
+\[
+ c_N=1,\qquad c_{k-1}=2c_k+(-1)^{N+1-k}\binom{N+1}{k}
+ \quad(1\le k\le N).
+\]
+All summands are integers at the two specified values of \(t\). The implementation performs the cancellations before converting to decimal arithmetic.
+
+For an independent check, the number of completions from a state \(y\) is one when \(\min_i y_i=0\), and otherwise is the sum of the counts at \(y-b\) over the \(2^n-1\) nonzero binary vectors \(b\). Sorting each state before memoization preserves the count provided that all labelled choices remain in the sum. The direct recurrence and \eqref{eq:difference} agree both for total paths and for paths visiting \(\one\) on \(1\le n\le6\) along the diagonal, and for every \(1\le n\le5,\ 0\le m\le6\).
+
+\begin{table}[htbp]
+\caption{Diagonal counts. The residual \(R_n=n^2(a_n/(CB_n)-1-\beta/n)\) tends to \(\gamma=-0.2139361\ldots\). The errors \(E_j\) are absolute relative errors after retaining terms through \(n^{-j}\) in \eqref{eq:diagonal}.}
+\label{tab:diag}
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\)&\(a_n/B_n\)&\(R_n\)&\(E_0\)&\(E_1\)&\(E_2\)\\
+\midrule
+8   &10.83673856&\(-0.842687\)&\(7.6661\times 10^{-3}\)&\(1.3066\times 10^{-2}\)&\(9.7489\times 10^{-3}\)\\
+16  &10.85436846&\(-0.276835\)&\(9.2779\times 10^{-3}\)&\(1.0714\times 10^{-3}\)&\(2.4342\times 10^{-4}\)\\
+32  &10.80730805&\(-0.240156\)&\(4.9638\times 10^{-3}\)&\(2.3336\times 10^{-4}\)&\(2.5478\times 10^{-5}\)\\
+64  &10.78115118&\(-0.226735\)&\(2.5497\times 10^{-3}\)&\(5.5214\times 10^{-5}\)&\(3.117\times 10^{-6}\)\\
+100 &10.77139756&\(-0.222057\)&\(1.6465\times 10^{-3}\)&\(2.2169\times 10^{-5}\)&\(8.1074\times 10^{-7}\)\\
+128 &10.76756008&\(-0.220259\)&\(1.2907\times 10^{-3}\)&\(1.3426\times 10^{-5}\)&\(3.8543\times 10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:diag} illustrates the range of the expansion. At \(n=8\) the leading term alone is more accurate than either correction. Between \(n=32\) and \(128\), each doubling of \(n\) reduces \(E_2\) by a factor close to eight, as one would expect from a nonzero cubic remainder. The error estimate in Theorem~\ref{thm:diagonal} does not assert monotonicity.
+
+\begin{table}[htbp]
+\caption{Two aspect ratios. The error is the absolute relative error of \eqref{eq:rect} with the displayed exponential kept intact. The final column tends to \(L^2=0.4804530\ldots\) for both ratios.}
+\label{tab:rect}
+\centering\small
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+\(n\)&\(m\)&\(\rho\)&Error&\(p=\Prob(Y=\one)\)&\(n(1-2p)\)\\
+\midrule
+16&8&\(1/2\)&\(2.2256\times 10^{-4}\)&0.48650169&0.431946\\
+32&16&\(1/2\)&\(2.4047\times 10^{-5}\)&0.49286298&0.456770\\
+64&32&\(1/2\)&\(3.0053\times 10^{-6}\)&0.49633809&0.468725\\
+\addlinespace
+16&32&\(2\)&\(3.3026\times 10^{-5}\)&0.48504176&0.478664\\
+32&64&\(2\)&\(2.9920\times 10^{-7}\)&0.49250451&0.479712\\
+64&128&\(2\)&\(3.6319\times 10^{-8}\)&0.49624929&0.480091\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The different rates in Table~\ref{tab:rect} can be seen directly in the next term for the corner probability. Dividing \eqref{eq:uniform} at \(t=0\) by the same formula at \(t=1\), with \(u=1\), gives
+\[
+ \log\bigl(2\Prob(Y=\one)\bigr)
+ =-\frac{L^2}{n}+\frac{L^2/\rho-L^3}{n^2}+O(n^{-3}).
+\]
+Here \eqref{eq:tree} contributes only an exponentially small relative error. The coefficient of \(1/n\) in \(n(1-2p)\) is therefore \(L^3-L^2/\rho-L^4/2\). It is substantially smaller in magnitude at \(\rho=2\) than at \(\rho=1/2\).
+
+\subsection*{Reproducibility}
+The three supplementary files appear in the \texttt{Taylor-FirstZero.zip} archive alongside the manuscript. The program \texttt{verify.py} uses the Python standard library. It evaluates \eqref{eq:difference} with arbitrary-precision integers and uses 55-digit decimal arithmetic for the normalized quantities. The file \texttt{results.txt} contains the output used for both tables. A separate symbolic check of the expansion coefficients is provided in \texttt{coefficients.py}.
+
+\subsection*{AI disclosure}
+At the request of Joshua Taylor, OpenAI's ChatGPT selected the problem and generated the mathematical derivations, manuscript text, and verification code.
+
+\begin{thebibliography}{9}
+\bibitem{DS}
+E.~Duchi and R.~A.~Sulanke,
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s51duchisul.pdf}{The \(2^{n-1}\) factor for multi-dimensional lattice paths with diagonal steps},
+\emph{Sém. Lothar. Combin.} \textbf{51} (2004), Art.~B51c.
+
+\bibitem{Eger}
+S.~Eger, The combinatorics of weighted vector compositions,
+\emph{J. Comb.} \textbf{10} (2019), no.~2, 291--325.
+\href{https://arxiv.org/abs/1511.00622}{arXiv:1511.00622}.
+
+\bibitem{Heinz}
+A.~P.~Heinz, Entries \href{https://oeis.org/A263159}{A263159} and
+\href{https://oeis.org/A263160}{A263160}, \emph{The On-Line Encyclopedia of Integer Sequences},
+2015. See also the contributions of V.~Jovović and V.~Kotešovec in the
+\href{https://oeis.org/history?seq=A263160}{revision history of A263160}, November 2026.
+
+\bibitem{Le}
+D.~P.~Le, \emph{Unified asymptotics and exact leading constant for diagonal lattice path sequences OEIS A263160 and A262810}, Zenodo, version 1.0.0, 25 November 2026.
+\href{https://doi.org/10.5281/zenodo.24520339}{doi:10.5281/zenodo.24520339}.
+
+\bibitem{TT}
+trureturing, \emph{First-zero lattice paths and the A263160 diagonal limit}, 2026.
+\url{https://www.trureturing.org/research/oeis-a263160-first-zero-diagonal-limit/}.
+\end{thebibliography}
+\end{document}
